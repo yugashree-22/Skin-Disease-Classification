@@ -1,0 +1,20 @@
+from google.colab import drive
+drive.mount('/content/drive')
+
+
+!pip install -q streamlit pyngrok tensorflow
+
+!cp /content/drive/MyDrive/skindiseasesproject/app.py /content/
+!cp /content/drive/MyDrive/skindiseasesproject/skin_disease_model.keras /content/
+
+!streamlit run /content/app.py >/content/log.txt 2>&1 &
+
+from pyngrok import ngrok
+import time
+
+ngrok.set_auth_token("YOUR_NGROK_AUTHTOKEN")
+
+time.sleep(8)
+
+public_url = ngrok.connect(8501)
+print(public_url)
